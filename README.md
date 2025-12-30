@@ -43,6 +43,20 @@ This repository provides a **complete, production-ready pipeline** to fine-tune 
 
 > **📓 Original Unsloth Notebook:** This project is based on the [Unsloth Qwen3 Phone Deployment notebook](https://colab.research.google.com/github/unslothai/notebooks/blob/main/nb/Qwen3_(0_6B)-Phone_Deployment.ipynb). This repository provides an enhanced, documented version with comprehensive guides for iOS deployment.
 
+## Table of Contents
+
+- [What This Project Does](#what-this-project-does)
+- [What You'll Build](#what-youll-build)
+- [Why This Matters](#why-this-matters)
+- [Model Details](#model-details)
+- [Quick Start Guide](#quick-start-guide)
+- [Repository Structure](#repository-structure)
+- [Important Notes & Gotchas](#important-notes--gotchas)
+- [Technical Deep Dive](#technical-deep-dive)
+- [Credits & Acknowledgments](#credits--acknowledgments)
+
+---
+
 ## What This Project Does
 
 This repo demonstrates an **end-to-end pipeline** that:
@@ -193,20 +207,6 @@ The **QAT (Quantization-Aware Training) phone-deployment** mode from Unsloth:
 <div align="center">
   <img src="screenshots/logs_ios.png" alt="Performance logs" width="600">
 </div>
-
----
-
-## Table of Contents
-
-- [What This Project Does](#what-this-project-does)
-- [What You'll Build](#what-youll-build)
-- [Why This Matters](#why-this-matters)
-- [Model Details](#model-details)
-- [Quick Start Guide](#quick-start-guide)
-- [Repository Structure](#repository-structure)
-- [Important Notes & Gotchas](#important-notes--gotchas)
-- [Technical Deep Dive](#technical-deep-dive)
-- [Credits & Acknowledgments](#credits--acknowledgments)
 
 ---
 
