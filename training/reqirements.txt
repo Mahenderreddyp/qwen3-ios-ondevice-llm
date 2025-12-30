@@ -1,0 +1,7 @@
+unsloth
+unsloth_zoo
+torchao==0.14.0
+executorch
+datasets
+trl
+pandas
