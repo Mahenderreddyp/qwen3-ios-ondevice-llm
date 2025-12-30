@@ -1,5 +1,44 @@
 # Fine-Tuning & Deploying a Small LLM on iPhone (Qwen3-0.6B)
 
+<div align="center">
+
+### Built With
+
+<a href="https://github.com/unslothai/unsloth">
+  <img src="https://img.shields.io/badge/Unsloth-FF6B6B?style=for-the-badge&logo=github&logoColor=white" alt="Unsloth">
+</a>
+<a href="https://github.com/pytorch/executorch">
+  <img src="https://img.shields.io/badge/ExecuTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="ExecuTorch">
+</a>
+<a href="https://huggingface.co/Qwen/Qwen3-0.6B">
+  <img src="https://img.shields.io/badge/Qwen3--0.6B-FFD700?style=for-the-badge&logo=huggingface&logoColor=black" alt="Qwen3">
+</a>
+<a href="https://pytorch.org/">
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch">
+</a>
+<a href="https://developer.apple.com/ios/">
+  <img src="https://img.shields.io/badge/iOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="iOS">
+</a>
+<a href="https://huggingface.co/">
+  <img src="https://img.shields.io/badge/HuggingFace-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="HuggingFace">
+</a>
+
+<br>
+
+<a href="https://www.python.org/">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+</a>
+<a href="https://swift.org/">
+  <img src="https://img.shields.io/badge/Swift-FA7343?style=for-the-badge&logo=swift&logoColor=white" alt="Swift">
+</a>
+<a href="https://colab.research.google.com/">
+  <img src="https://img.shields.io/badge/Google_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Google Colab">
+</a>
+
+</div>
+
+---
+
 This repository provides a **complete, production-ready pipeline** to fine-tune and deploy a small language model (Qwen3-0.6B) that runs entirely on-device on iPhone. No cloud APIs, no server dependencies—just pure on-device inference with full privacy and offline capability.
 
 > **📓 Original Unsloth Notebook:** This project is based on the [Unsloth Qwen3 Phone Deployment notebook](https://colab.research.google.com/github/unslothai/notebooks/blob/main/nb/Qwen3_(0_6B)-Phone_Deployment.ipynb). This repository provides an enhanced, documented version with comprehensive guides for iOS deployment.
@@ -16,7 +55,9 @@ This repo demonstrates an **end-to-end pipeline** that:
 ✅ **Output Artifacts:** `.pte` model file + `tokenizer.json` for the ExecuTorch **etLLM** demo app  
 ✅ **Privacy-First:** All inference happens locally—no data leaves your device
 
-![On-device inference](screenshots/model_inference_ios.png)
+<div align="center">
+  <img src="screenshots/model_inference_ios.png" alt="On-device inference" width="600">
+</div>
 
 ---
 ## What You'll Build
@@ -34,7 +75,9 @@ After completing this pipeline, you'll have:
   - Tokenizer configuration compatible with the ExecuTorch runtime
   - Required for text encoding/decoding during inference
 
-![Model files](screenshots/model_files_ios.png)
+<div align="center">
+  <img src="screenshots/model_files_ios.png" alt="Model files" width="600">
+</div>
 
 ### Complete Pipeline Overview
 
@@ -147,7 +190,23 @@ The **QAT (Quantization-Aware Training) phone-deployment** mode from Unsloth:
 - Optimized specifically for mobile CPU inference
 - Balances model size and performance for edge devices
 
-![Performance logs](screenshots/logs_ios.png)
+<div align="center">
+  <img src="screenshots/logs_ios.png" alt="Performance logs" width="600">
+</div>
+
+---
+
+## Table of Contents
+
+- [What This Project Does](#what-this-project-does)
+- [What You'll Build](#what-youll-build)
+- [Why This Matters](#why-this-matters)
+- [Model Details](#model-details)
+- [Quick Start Guide](#quick-start-guide)
+- [Repository Structure](#repository-structure)
+- [Important Notes & Gotchas](#important-notes--gotchas)
+- [Technical Deep Dive](#technical-deep-dive)
+- [Credits & Acknowledgments](#credits--acknowledgments)
 
 ---
 
@@ -166,7 +225,9 @@ Before starting, ensure you have:
 - macOS with Xcode 15+ installed
 - For Simulator: No paid account needed
 - For Physical Device: Paid Apple Developer account ($99/year)
-- ExecuTorch etLLM demo app (from Meta's ExecuTorch repository)
+- **ExecuTorch etLLM demo app** — Clone from [ExecuTorch repository](https://github.com/pytorch/executorch)
+  - Path: `examples/demo-apps/etLLM/`
+  - See [ExecuTorch iOS Examples](https://github.com/pytorch/executorch/tree/main/examples/demo-apps/etLLM) for setup instructions
 
 ### A) Fine-Tune in Google Colab (Recommended)
 
@@ -174,11 +235,17 @@ The training process is optimized for Google Colab's free T4 GPU tier. Follow th
 
 #### Step 1: Set Up Colab Environment
 
+**Option A: Use Our Script (Recommended)**
 1. Open [Google Colab](https://colab.research.google.com/)
-2. Create a new notebook or upload `training/ios_phone_finetune.py`
+2. Upload `training/ios_phone_finetune.py` or copy its contents
 3. Go to **Runtime → Change runtime type**
 4. Select **T4 GPU** as the hardware accelerator
 5. Ensure Python 3.10+ is selected
+
+**Option B: Use Original Unsloth Notebook**
+- Open the [Unsloth Qwen3 Phone Deployment notebook](https://colab.research.google.com/github/unslothai/notebooks/blob/main/nb/Qwen3_(0_6B)-Phone_Deployment.ipynb) directly
+- Follow the notebook cells (our script is based on this)
+- The notebook includes additional explanations and visualizations
 
 #### Step 2: Run Training Script
 
@@ -244,7 +311,9 @@ For real device testing and production deployment. See [`ios/ios_physical_device
 5. Transfer files via Finder or Xcode
 6. Load model in app
 
-![Files setup](screenshots/files_ios.png)
+<div align="center">
+  <img src="screenshots/files_ios.png" alt="Files setup" width="600">
+</div>
 
 ---
 
@@ -254,6 +323,7 @@ For real device testing and production deployment. See [`ios/ios_physical_device
 qwen3-ios-ondevice-llm/
 ├── training/
 │   ├── ios_phone_finetune.py      # Main training script (Colab-ready)
+│   ├── ios_phone_finetune.ipynb   # Jupyter notebook version (optional)
 │   ├── dataset_notes.md            # Dataset details and formatting info
 │   └── reqirements.txt             # Python dependencies (note: typo in filename)
 │
@@ -279,7 +349,8 @@ qwen3-ios-ondevice-llm/
 ### Directory Descriptions
 
 - **`training/`** — Contains the complete fine-tuning pipeline
-  - `ios_phone_finetune.py`: Main script with Unsloth QAT training and ExecuTorch export
+  - `ios_phone_finetune.py`: Main script with Unsloth QAT training and ExecuTorch export (Colab-ready)
+  - `ios_phone_finetune.ipynb`: Jupyter notebook version (optional, for interactive use)
   - `dataset_notes.md`: Information about UltraChat dataset and formatting
   - `reqirements.txt`: Python package dependencies (note: filename has typo)
 
@@ -398,19 +469,22 @@ This project builds on excellent open-source work:
 
 - **Unsloth AI** — QAT fine-tuning workflow and optimization tools
   - GitHub: [unslothai/unsloth](https://github.com/unslothai/unsloth)
-  - Provides the quantization-aware training framework
+  - Original Notebook: [Qwen3 Phone Deployment](https://colab.research.google.com/github/unslothai/notebooks/blob/main/nb/Qwen3_(0_6B)-Phone_Deployment.ipynb)
+  - Provides the quantization-aware training framework and phone-deployment QAT scheme
 
 - **Meta ExecuTorch** — Mobile-optimized PyTorch runtime
   - GitHub: [pytorch/executorch](https://github.com/pytorch/executorch)
-  - Enables efficient on-device inference
+  - etLLM Demo App: [iOS Demo App](https://github.com/pytorch/executorch/tree/main/examples/demo-apps/etLLM)
+  - Enables efficient on-device inference with XNNPACK optimizations
 
 - **Qwen Team** — Base model architecture and weights
-  - Model: [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B)
-  - Excellent small model for edge deployment
+  - Model: [Qwen3-0.6B on HuggingFace](https://huggingface.co/Qwen/Qwen3-0.6B)
+  - Excellent small model optimized for edge deployment
+  - Strong multilingual capabilities
 
 - **HuggingFace** — Dataset and model hosting
-  - UltraChat 200K dataset
-  - Model and tokenizer distribution
+  - UltraChat 200K dataset: [HuggingFaceH4/ultrachat_200k](https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k)
+  - Model and tokenizer distribution platform
 
 ## License & Usage
 
@@ -431,7 +505,62 @@ Contributions welcome! Areas for improvement:
 ## Support & Questions
 
 For issues specific to:
-- **Training:** Check training script comments and Unsloth documentation
-- **Export:** See `export/export_to_executorch.md`
-- **iOS Deployment:** See `ios/` directory guides
-- **Common Problems:** See `ios/common_issues.md`
+- **Training:** Check training script comments and [Unsloth documentation](https://github.com/unslothai/unsloth)
+- **Export:** See [`export/export_to_executorch.md`](export/export_to_executorch.md)
+- **iOS Deployment:** See [`ios/`](ios/) directory guides
+- **Common Problems:** See [`ios/common_issues.md`](ios/common_issues.md)
+
+### Additional Resources
+
+- **Unsloth Documentation:** [github.com/unslothai/unsloth](https://github.com/unslothai/unsloth)
+- **ExecuTorch Documentation:** [pytorch.org/executorch](https://pytorch.org/executorch/)
+- **ExecuTorch Examples:** [github.com/pytorch/executorch/tree/main/examples](https://github.com/pytorch/executorch/tree/main/examples)
+- **Qwen3 Model Card:** [huggingface.co/Qwen/Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B)
+- **UltraChat Dataset:** [huggingface.co/datasets/HuggingFaceH4/ultrachat_200k](https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k)
+
+---
+
+## FAQ
+
+### Can I use a different model?
+
+Yes! The pipeline can be adapted for other small models. However, you'll need to:
+- Update the model name in the training script
+- Adjust export commands for the specific model architecture
+- Verify ExecuTorch support for your chosen model
+- Check that the model fits mobile memory constraints
+
+### Can I run this on Android?
+
+The ExecuTorch `.pte` format works on Android too! You'll need to:
+- Use the Android version of the etLLM demo app
+- Follow Android-specific deployment instructions
+- The model file format is the same
+
+### How do I improve model quality?
+
+- **More training data:** Increase dataset size (100K+ samples)
+- **More training steps:** Increase `max_steps` to 500-1000
+- **Better dataset:** Use higher quality instruction datasets
+- **Hyperparameter tuning:** Adjust learning rate, batch size, etc.
+
+### Can I use LoRA instead of full fine-tuning?
+
+The current script uses full fine-tuning. LoRA can be used but may require:
+- Modifying the Unsloth model loading parameters
+- Adjusting the export process
+- Testing quality vs. full fine-tuning
+
+### How much does this cost?
+
+- **Training:** Free on Google Colab (T4 GPU)
+- **iOS Simulator:** Free (no paid account needed)
+- **Physical Device:** $99/year for Apple Developer account (required for Increased Memory Limit)
+
+---
+
+## Related Projects
+
+- [Unsloth](https://github.com/unslothai/unsloth) - Fast LLM fine-tuning library
+- [ExecuTorch](https://github.com/pytorch/executorch) - PyTorch for mobile and edge
+- [Qwen Models](https://huggingface.co/Qwen) - Qwen family of language models
